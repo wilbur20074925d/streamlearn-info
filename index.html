@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StreamLearn — AI-Assisted Learning Platform</title>
+    <meta name="description" content="StreamLearn is an AI-assisted learning platform with built-in scaffolding, dual-role pedagogical agents, and evidence-based feedback loops." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@300;400&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/index-dQqQ9M7I.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C11FJCl_.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Remove Kimi Agent widget - targeted approach
+      (function() {
+        var REMOVED = new Set();
+        function shouldRemove(el) {
+          if (REMOVED.has(el)) return false;
+          var cls = String(el.className || '').toLowerCase();
+          var id = String(el.id || '').toLowerCase();
+          var role = String(el.getAttribute('role') || '').toLowerCase();
+          var txt = el.textContent ? el.textContent.trim().toLowerCase() : '';
+          // Only match if class/id/role contains "kimi" AND text contains "agent"
+          var hasKimi = cls.indexOf('kimi') !== -1 || id.indexOf('kimi') !== -1 || role.indexOf('kimi') !== -1;
+          var hasAgent = txt === 'kimi agent' || txt === '< kimi agent' || cls.indexOf('agent') !== -1;
+          return hasKimi && hasAgent;
+        }
+        function scan() {
+          document.querySelectorAll('div, button, a, iframe, span').forEach(function(el) {
+            if (shouldRemove(el)) {
+              REMOVED.add(el);
+              el.style.cssText = 'display:none!important;visibility:hidden!important;opacity:0!important;';
+              try { el.remove(); } catch(e) {}
+            }
+          });
+        }
+        scan();
+        setTimeout(scan, 300);
+        setTimeout(scan, 1000);
+        setTimeout(scan, 2000);
+        setInterval(scan, 5000);
+      })();
+    </script>
+  </body>
+</html>

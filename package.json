@@ -1,0 +1,10 @@
+{
+  "name": "streamlearn-info",
+  "private": true,
+  "version": "1.0.0",
+  "description": "StreamLearn marketing / info site (static build)",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "npm run start"
+  }
+}
